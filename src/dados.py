@@ -115,3 +115,27 @@ def dependentes(matriz_id, disc_id):
     """disciplinas que têm essa materia como pré-requisito, nessa matriz"""
     return [d for d in disciplinas_da_matriz(matriz_id)
             if disc_id in d.get("pre_requisitos", [])]
+
+# ---------------- OPTATIVAS ----------------
+# optativa = disciplina que está sem período (periodo nulo) em alguma matriz.
+# aqui não depende de matriz: os dados vêm só do catálogo.
+
+def listar_optativas():
+    ids = {e["id"] for m in MATRIZES.values() for e in m["disciplinas"] if e.get("periodo") is None}
+    return sorted((CATALOGO[i] for i in ids), key=lambda d: d["nome"])
+
+
+def get_optativa(disc_id):
+    """None se não for optativa."""
+    for d in listar_optativas():
+        if d["id"] == disc_id:
+            return d
+    return None
+
+
+def pre_requisitos_catalogo(disc_id):
+    return [CATALOGO[p] for p in CATALOGO[disc_id].get("pre_requisitos", []) if p in CATALOGO]
+
+
+def tranca_catalogo(disc_id):
+    return [CATALOGO[t] for t in CATALOGO[disc_id].get("tranca", []) if t in CATALOGO]
