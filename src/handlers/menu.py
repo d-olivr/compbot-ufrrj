@@ -26,6 +26,8 @@ def callback_ajuda(call):
         types.InlineKeyboardButton("🔬 Requisitos para puxar uma disciplina", callback_data="requisitos-materia"),
         types.InlineKeyboardButton("📚 Dicas das disciplinas", callback_data="dicas-disciplina"),
         types.InlineKeyboardButton("📅 Calendário Acadêmico", callback_data="calendario-academico"),
+        types.InlineKeyboardButton("🌐 Site do curso", url="https://cursos.ufrrj.br/grad/cc-ni/nosso-diferencial/"),
+        types.InlineKeyboardButton("🧩 Quiz", url="https://larisantosdev.github.io/SNCT-Quiz-Vocacional/"),
         types.InlineKeyboardButton("📄 Análise via Histórico", callback_data="analise-historico")
     )
     bot.edit_message_text('Em que posso te ajudar?', call.message.chat.id, call.message.message_id, reply_markup=markup_ajuda)

@@ -5,6 +5,8 @@ callback_data usado aqui (separador "|", limite do Telegram é 64 bytes):
     mz|<matriz>           lista de períodos da matriz
     pd|<matriz>|<n>       disciplinas do período n
     mt|<matriz>|<id>      tela da disciplina
+    optativas             lista de optativas (não depende de matriz)
+    op|<id>               tela da optativa
 """
 from telebot import types
 
@@ -18,6 +20,7 @@ def menu_matrizes():
     markup = types.InlineKeyboardMarkup(row_width=1)
     for matriz_id, nome in dados.listar_matrizes():
         markup.add(types.InlineKeyboardButton(nome, callback_data=f"mz|{matriz_id}"))
+    markup.add(types.InlineKeyboardButton("Optativas", callback_data="optativas"))
     markup.add(types.InlineKeyboardButton("⬅️ Voltar ao Menu Principal", callback_data="ajuda"))
     return markup
 
@@ -30,6 +33,7 @@ def menu_periodos(matriz_id):
     ]
     markup.add(*botoes)
     if len(dados.listar_matrizes()) == 1:
+        markup.add(types.InlineKeyboardButton("🎯 Optativas", callback_data="optativas"))
         markup.add(types.InlineKeyboardButton("⬅️ Voltar ao Menu Principal", callback_data="ajuda"))
     else:
         markup.add(types.InlineKeyboardButton("⬅️ Voltar às Matrizes", callback_data="dicas-disciplina"))
@@ -48,6 +52,18 @@ def menu_materias(matriz_id, periodo):
     return markup
 
 
+def menu_optativas():
+    markup = types.InlineKeyboardMarkup(row_width=2)
+    botoes = [
+        types.InlineKeyboardButton(d["nome"], callback_data=f"op|{d['id']}")
+        for d in dados.listar_optativas()
+    ]
+    if botoes:
+        markup.add(*botoes)
+    markup.add(types.InlineKeyboardButton("⬅️ Voltar", callback_data="dicas-disciplina"))
+    return markup
+
+
 """----------------- TELA GENÉRICA DA DISCIPLINA -----------------
 essa "interface" é a base pra tela de todas as disciplinas. ela é montada a partir do catálogo + dados da matriz.
 caso a disciplina não exista na matriz, o usuário é informado e pode voltar ao menu de ajuda.
@@ -55,7 +71,8 @@ para alterar o conteúdo de uma disciplina, basta editar o arquivo `data/discipl
 não altere o arquivo da matriz, pois ele é apenas um "mapa" de ids de disciplinas.
 """
 
-def montar_texto(matriz_id, disc):
+def montar_texto(matriz_id, disc, pre=None, trancadas=None):
+    """matriz_id=None (optativas): passe pre e trancadas já prontos."""
     linhas = [f"{disc.get('emoji', '📘')} **{disc['nome']}**", ""]
 
     if disc.get("descricao"):
@@ -73,19 +90,24 @@ def montar_texto(matriz_id, disc):
     if disc.get("oferta"):
         linhas.append(f"**Oferta:** {', '.join(disc['oferta'])}")
 
-    pre = dados.pre_requisitos(matriz_id, disc["id"])
+    if pre is None:
+        pre = dados.pre_requisitos(matriz_id, disc["id"])
     linhas.append("**Pré-requisitos:** " + (", ".join(p["nome"] for p in pre) if pre else "nenhum"))
 
-    trancadas = dados.dependentes(matriz_id, disc["id"])
+    if trancadas is None:
+        trancadas = dados.dependentes(matriz_id, disc["id"])
     linhas.append("**Tranca:** " + (", ".join(d["nome"] for d in trancadas) if trancadas else "nenhuma"))
 
     return "\n".join(linhas)
 
 
-def montar_botoes(matriz_id, disc):
+def montar_botoes(matriz_id, disc, voltar=None):
     markup = types.InlineKeyboardMarkup()
     if disc.get("playlist"):
         markup.add(types.InlineKeyboardButton("📺 Playlist Recomendada", url=disc["playlist"]))
+    if voltar:
+        markup.add(types.InlineKeyboardButton("⬅️ Voltar", callback_data=voltar))
+        return markup
     # disciplina sem período definido na matriz volta pra lista de períodos
     if disc.get("periodo"):
         voltar = f"pd|{matriz_id}|{disc['periodo']}"
@@ -155,5 +177,38 @@ def callback_detalhe_materia(call):
         montar_texto(matriz_id, disc),
         call.message.chat.id, call.message.message_id,
         reply_markup=montar_botoes(matriz_id, disc),
+        parse_mode="Markdown",
+    )
+
+
+@bot.callback_query_handler(func=lambda call: call.data == "optativas")
+def callback_optativas(call):
+    bot.answer_callback_query(call.id)
+    bot.edit_message_text(
+        "🎯 Optativas (valem para qualquer matriz). Escolha uma matéria:",
+        call.message.chat.id, call.message.message_id,
+        reply_markup=menu_optativas(),
+    )
+
+
+@bot.callback_query_handler(func=lambda call: call.data.startswith("op|"))
+def callback_detalhe_optativa(call):
+    bot.answer_callback_query(call.id)
+    disc_id = call.data.split("|")[1]
+    disc = dados.get_optativa(disc_id)
+
+    if disc is None:
+        markup = types.InlineKeyboardMarkup()
+        markup.add(types.InlineKeyboardButton("⬅️ Voltar", callback_data="optativas"))
+        bot.edit_message_text("Não encontrei essa disciplina 😕", call.message.chat.id,
+                              call.message.message_id, reply_markup=markup)
+        return
+
+    bot.edit_message_text(
+        montar_texto(None, disc,
+                     pre=dados.pre_requisitos_catalogo(disc_id),
+                     trancadas=dados.tranca_catalogo(disc_id)),
+        call.message.chat.id, call.message.message_id,
+        reply_markup=montar_botoes(None, disc, voltar="optativas"),
         parse_mode="Markdown",
     )
