@@ -20,7 +20,7 @@ def menu_matrizes():
     markup = types.InlineKeyboardMarkup(row_width=1)
     for matriz_id, nome in dados.listar_matrizes():
         markup.add(types.InlineKeyboardButton(nome, callback_data=f"mz|{matriz_id}"))
-    markup.add(types.InlineKeyboardButton("🎯 Optativas", callback_data="optativas"))
+    markup.add(types.InlineKeyboardButton("Optativas", callback_data="optativas"))
     markup.add(types.InlineKeyboardButton("⬅️ Voltar ao Menu Principal", callback_data="ajuda"))
     return markup
 
