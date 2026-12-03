@@ -1,7 +1,7 @@
 {
   "id": "2023",
   "nome": "Matriz 2023",
-  "total_periodos": 6,
+  "total_periodos": 8,
   "disciplinas": [
     {
       "id": "circuitos-digitais",
