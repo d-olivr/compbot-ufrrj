@@ -1,7 +1,7 @@
 {
     "id": "2026",
     "nome": "Matriz 2026",
-    "total_periodos": 6,
+    "total_periodos": 8,
     "disciplinas": [
         {
             "id": "circuitos-digitais",
