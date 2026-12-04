@@ -2,6 +2,11 @@
   "id": "2023",
   "nome": "Matriz 2023",
   "total_periodos": 8,
+  "mensagens_periodo": {
+    "6": "Além das matérias apresentadas, é sugerido cursar 4 matérias de 60h.",
+    "7": "Este período deve ser preenchido com 4 optativas de 60h e pela orientação de TCC 1.",
+    "8": "Este período deve ser preenchido com 3 optativas de 60h, pela orientação de TCC 2 e pelo Trabalho de Conclusão de Curso."
+  },
   "disciplinas": [
     {
       "id": "circuitos-digitais",

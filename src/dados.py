@@ -89,6 +89,11 @@ def total_periodos(matriz_id):
     return MATRIZES[matriz_id].get("total_periodos", 8)
 
 
+def mensagem_periodo(matriz_id, periodo):
+    """aviso extra do período (ex.: optativas sugeridas), ou None."""
+    return MATRIZES[matriz_id].get("mensagens_periodo", {}).get(str(periodo))
+
+
 def disciplinas_da_matriz(matriz_id):
     return [_juntar(e) for e in MATRIZES[matriz_id]["disciplinas"]]
 

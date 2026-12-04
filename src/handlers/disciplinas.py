@@ -155,8 +155,12 @@ def callback_selecao_periodo(call):
     bot.answer_callback_query(call.id)
     _, matriz_id, periodo = call.data.split("|")
     periodo = int(periodo)
+    texto = f"Você selecionou o {periodo}º período. Escolha uma matéria:"
+    aviso = dados.mensagem_periodo(matriz_id, periodo)
+    if aviso:
+        texto += f"\n\n💡 {aviso}"
     bot.edit_message_text(
-        f"Você selecionou o {periodo}º período. Escolha uma matéria:",
+        texto,
         call.message.chat.id, call.message.message_id,
         reply_markup=menu_materias(matriz_id, periodo),
     )

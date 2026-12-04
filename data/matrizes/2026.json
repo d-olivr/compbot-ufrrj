@@ -2,6 +2,13 @@
     "id": "2026",
     "nome": "Matriz 2026",
     "total_periodos": 8,
+    "mensagens_periodo": {
+        "4": "Além das matérias apresentadas, é sugerido cursar 1 matéria de 60h.",
+        "5": "Além das matérias apresentadas, é sugerido cursar 1 matéria de 60h.",
+        "6": "Além das matérias apresentadas, é sugerido cursar 2 matérias de 60h.",
+        "7": "Este período deve ser preenchido com 4 optativas de 60h e pela orientação de TCC 1.",
+        "8": "Este período deve ser preenchido com 3 optativas de 60h, pela orientação de TCC 2 e pelo Trabalho de Conclusão de Curso."
+    },
     "disciplinas": [
         {
             "id": "circuitos-digitais",
