@@ -139,3 +139,26 @@ def pre_requisitos_catalogo(disc_id):
 
 def tranca_catalogo(disc_id):
     return [CATALOGO[t] for t in CATALOGO[disc_id].get("tranca", []) if t in CATALOGO]
+
+
+# ---------------- ATIVIDADES EXTENSIONISTAS ----------------
+# data/extensoes.json: "atividades" (componentes de extensão do SIGAA) e
+# "projetos" (exemplos de projetos/ações extensionistas do curso).
+
+EXTENSOES = _ler_json(PASTA_DADOS / "extensoes.json")
+
+
+def listar_atividades_extensionistas():
+    return EXTENSOES["atividades"]
+
+
+def get_atividade_extensionista(codigo):
+    """None se o código não existir."""
+    for a in EXTENSOES["atividades"]:
+        if a["codigo"] == codigo:
+            return a
+    return None
+
+
+def listar_projetos_extensionistas():
+    return EXTENSOES.get("projetos", [])

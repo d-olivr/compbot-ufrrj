@@ -1,0 +1,214 @@
+{
+  "atividades": [
+    {
+      "codigo": "AC785",
+      "nome": "Lecionação de Cursos de Extensão I",
+      "carga_horaria": 90,
+      "modalidade": "Presencial"
+    },
+    {
+      "codigo": "AC786",
+      "nome": "Lecionação de Cursos de Extensão II",
+      "carga_horaria": 90,
+      "modalidade": "Presencial"
+    },
+    {
+      "codigo": "AC787",
+      "nome": "Lecionação de Cursos de Extensão III",
+      "carga_horaria": 90,
+      "modalidade": "Presencial"
+    },
+    {
+      "codigo": "AC788",
+      "nome": "Desenvolvimento de Artefato Tecnológico I",
+      "carga_horaria": 90,
+      "modalidade": "Presencial"
+    },
+    {
+      "codigo": "AC789",
+      "nome": "Desenvolvimento de Artefato Tecnológico II",
+      "carga_horaria": 90,
+      "modalidade": "Presencial"
+    },
+    {
+      "codigo": "AD781",
+      "nome": "Divulgação Científica em Sistemas Inteligentes",
+      "carga_horaria": 60,
+      "modalidade": "Presencial"
+    },
+    {
+      "codigo": "AD782",
+      "nome": "Divulgação Científica em Sistemas de Computação",
+      "carga_horaria": 60,
+      "modalidade": "Presencial"
+    },
+    {
+      "codigo": "AD783",
+      "nome": "Divulgação Científica em Engenharia de Sistemas e Informação",
+      "carga_horaria": 60,
+      "modalidade": "Presencial"
+    },
+    {
+      "codigo": "AD784",
+      "nome": "Divulgação Científica em Algoritmos e Combinatória",
+      "carga_horaria": 60,
+      "modalidade": "Presencial"
+    },
+    {
+      "codigo": "AD786",
+      "nome": "Divulgação e Popularização da Ciência da Computação",
+      "carga_horaria": 90,
+      "modalidade": "Presencial"
+    },
+    {
+      "codigo": "AD788",
+      "nome": "Lecionação de Cursos de Tecnologia de Informação",
+      "carga_horaria": 90,
+      "modalidade": "Presencial"
+    },
+    {
+      "codigo": "AD789",
+      "nome": "Lecionação de Curso de Extensão - Boas Práticas no Uso de Smartphones",
+      "carga_horaria": 90,
+      "modalidade": "Presencial"
+    },
+    {
+      "codigo": "AE781",
+      "nome": "Lecionação de Curso de Extensão - R",
+      "carga_horaria": 90,
+      "modalidade": "Presencial"
+    },
+    {
+      "codigo": "AE782",
+      "nome": "Lecionação de Curso de Extensão - Lógica Clássica",
+      "carga_horaria": 90,
+      "modalidade": "Presencial"
+    },
+    {
+      "codigo": "AE783",
+      "nome": "Lecionação de Curso de Extensão - LaTeX",
+      "carga_horaria": 90,
+      "modalidade": "Presencial"
+    },
+    {
+      "codigo": "AE784",
+      "nome": "Requisitos de Software Aplicados a Problemas Reais",
+      "carga_horaria": 90,
+      "modalidade": "Presencial"
+    }
+  ],
+  "projetos": [
+    {
+      "nome": "Semana Acadêmica da Ciência da Computação",
+      "finalidade": "Divulgação científica e realização de atividades acadêmicas e de extensão."
+    },
+    {
+      "nome": "Cursos de férias",
+      "finalidade": "Formação em temas da Computação."
+    },
+    {
+      "nome": "Uso do Pensamento Computacional para Evitar Retenção e Evasão nos Cursos de Graduação",
+      "finalidade": "Apoio à aprendizagem por meio do pensamento computacional."
+    },
+    {
+      "nome": "PyLadies Rural",
+      "finalidade": "Incentivo à participação de mulheres na Computação."
+    },
+    {
+      "nome": "CineComp",
+      "finalidade": "Sessões de cinema e debates articulando ciência, cultura e Computação."
+    },
+    {
+      "nome": "Semana de Integração",
+      "finalidade": "Acolhimento e integração da comunidade acadêmica."
+    },
+    {
+      "nome": "Grupo de Estudo: Maratonou!",
+      "finalidade": "Programação e resolução de problemas computacionais."
+    },
+    {
+      "nome": "Divulgação de Conteúdo Acadêmico em Mídias Sociais",
+      "finalidade": "Comunicação e divulgação de atividades acadêmicas."
+    },
+    {
+      "nome": "Meninas Digitais na Baixada Fluminense",
+      "finalidade": "Incentivo à participação de meninas na Computação, com programação, oficinas de pensamento computacional, CineComp, atividades de Biologia Computacional, mentorias e eventos científicos."
+    },
+    {
+      "nome": "Divulgação da Ciência da Computação nas escolas",
+      "finalidade": "Popularização da área e aproximação com a educação básica."
+    },
+    {
+      "nome": "Oficinas nas escolas e na universidade — Inteligência Artificial e Pensamento Computacional",
+      "finalidade": "Formação introdutória em IA e pensamento computacional."
+    },
+    {
+      "nome": "Desenvolvimento de curso de programação avançado",
+      "finalidade": "Preparação de curso de extensão em programação."
+    },
+    {
+      "nome": "Desenvolvimento de curso de ferramentas de Inteligência Artificial",
+      "finalidade": "Preparação de curso de extensão sobre ferramentas de IA."
+    },
+    {
+      "nome": "Elicitação e Modelagem de Sistemas de Software para Apoiar Soluções de Problemas Sociais e Empresariais",
+      "finalidade": "Levantamento de demandas, modelagem e proposição de soluções para pessoas, empresas e instituições."
+    },
+    {
+      "nome": "Projeto e Desenvolvimento de Protótipos de Software para Apoiar Soluções de Problemas Sociais e Empresariais",
+      "finalidade": "Projeto, implementação e testes de protótipos de software para problemas reais."
+    },
+    {
+      "nome": "Jogo da Torre de Hanoi",
+      "finalidade": "Desenvolvimento de jogo educacional em Python para apoiar o ensino de pensamento computacional, algoritmos e resolução de problemas."
+    },
+    {
+      "nome": "Computação sem Fios",
+      "finalidade": "Atividades com Cubo Mágico para explorar algoritmos e combinatória em escolas de ensino fundamental e médio."
+    },
+    {
+      "nome": "O que temos aprendido com a extensão?",
+      "finalidade": "Análise e avaliação dos impactos acadêmicos e sociais das ações extensionistas do curso."
+    },
+    {
+      "nome": "Era uma vez na Computação...",
+      "finalidade": "Contação de histórias sobre mulheres cientistas da Computação e atividades artísticas para crianças."
+    },
+    {
+      "nome": "Thinking IA é o novo PC",
+      "finalidade": "Oficinas de IA e pensamento computacional com atividades desplugadas e ferramentas digitais acessíveis."
+    },
+    {
+      "nome": "Uso Ético das Inteligências Artificiais",
+      "finalidade": "Formação de estudantes do ensino médio para o uso ético e responsável de IA, articulando atividades artísticas e tecnológicas."
+    },
+    {
+      "nome": "Popularização da Computação e Inteligência Artificial: Oficinas, Formação Continuada e Produção de Materiais Didáticos para Ensino Médio e Superior",
+      "finalidade": "Oficinas, formação continuada e elaboração de materiais didáticos."
+    },
+    {
+      "nome": "Seminários de divulgação sobre Sistemas Distribuídos",
+      "finalidade": "Explicação acessível de conceitos de arquitetura, comunicação, consistência, tolerância a falhas e segurança, com exemplos cotidianos."
+    },
+    {
+      "nome": "Desenvolvimento e manutenção do portal oficial do BCC",
+      "finalidade": "Desenvolvimento de software para divulgação de informações acadêmicas, institucionais e de orientação aos estudantes."
+    },
+    {
+      "nome": "Comunicação institucional do curso no LinkedIn",
+      "finalidade": "Produção de conteúdos sobre ensino, pesquisa, extensão, eventos e realizações da comunidade acadêmica."
+    },
+    {
+      "nome": "Boas práticas no uso de smartphones",
+      "finalidade": "Formação sobre boas práticas na utilização de smartphones."
+    },
+    {
+      "nome": "Curso de R",
+      "finalidade": "Formação no uso de R."
+    },
+    {
+      "nome": "Curso de LaTeX",
+      "finalidade": "Formação no uso de LaTeX."
+    }
+  ]
+}
