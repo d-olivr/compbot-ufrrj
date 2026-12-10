@@ -172,8 +172,7 @@
       "tranca": [
         "computacao-grafica",
         "estruturas-de-dados-2",
-        "inteligencia-artificial",
-        "banco-de-dados-2"
+        "inteligencia-artificial"
       ]
     },
     {
@@ -379,7 +378,6 @@
       ],
       "pre_requisitos": [],
       "tranca": [
-        "introducao-a-web-semantica",
         "inteligencia-de-negocios"
       ]
     },
@@ -437,10 +435,8 @@
       "pre_requisitos": [],
       "tranca": [
         "modelagem-e-projeto-de-software",
-        "engenharia-de-software-2",
         "arquitetura-de-software",
         "engenharia-de-requisitos",
-        "interacao-humano-computador",
         "gerencia-de-projetos",
         "medicao-e-qualidade-de-software",
         "gestao-de-processos"
@@ -781,40 +777,6 @@
       "tranca": []
     },
     {
-      "id": "introducao-aos-sistemas-de-informacao",
-      "codigo": "TN713",
-      "nome": "Introdução aos Sistemas de Informação",
-      "emoji": "🗂️",
-      "descricao": "Aqui você aprenderá a diferença entre dado, informação e conhecimento, o papel da TI nas organizações e os tipos de sistemas de informação.",
-      "professor": "❌",
-      "contato": "❌",
-      "playlist": "",
-      "carga_horaria": 60,
-      "oferta": [
-        "❌"
-      ],
-      "pre_requisitos": [],
-      "tranca": []
-    },
-    {
-      "id": "engenharia-de-software-2",
-      "codigo": "TN719",
-      "nome": "Engenharia de Software II",
-      "emoji": "🔧",
-      "descricao": "Aqui você aprenderá tópicos avançados de engenharia de software: desenvolvimento distribuído, reúso, arquitetura orientada a serviços, engenharia dirigida por modelos, linhas de produto e reengenharia.",
-      "professor": "❌",
-      "contato": "❌",
-      "playlist": "",
-      "carga_horaria": 60,
-      "oferta": [
-        "❌"
-      ],
-      "pre_requisitos": [
-        "engenharia-de-software-1"
-      ],
-      "tranca": []
-    },
-    {
       "id": "arquitetura-de-software",
       "codigo": "TN721",
       "nome": "Arquitetura de Software",
@@ -845,24 +807,6 @@
       "carga_horaria": 60,
       "oferta": [
         "1º semestre"
-      ],
-      "pre_requisitos": [
-        "engenharia-de-software-1"
-      ],
-      "tranca": []
-    },
-    {
-      "id": "interacao-humano-computador",
-      "codigo": "TN733",
-      "nome": "Interação Humano-Computador",
-      "emoji": "👆",
-      "descricao": "Aqui você aprenderá como pessoas interagem com sistemas e como projetar interfaces pensando no usuário.",
-      "professor": "❌",
-      "contato": "❌",
-      "playlist": "",
-      "carga_horaria": 60,
-      "oferta": [
-        "❌"
       ],
       "pre_requisitos": [
         "engenharia-de-software-1"
@@ -970,42 +914,6 @@
         "1º semestre"
       ],
       "pre_requisitos": [],
-      "tranca": []
-    },
-    {
-      "id": "banco-de-dados-2",
-      "codigo": "TN735",
-      "nome": "Banco de Dados II",
-      "emoji": "🗃️",
-      "descricao": "Aqui você aprenderá como um SGBD funciona por dentro e como analisar e otimizar consultas SQL.",
-      "professor": "❌",
-      "contato": "❌",
-      "playlist": "",
-      "carga_horaria": 60,
-      "oferta": [
-        "❌"
-      ],
-      "pre_requisitos": [
-        "estruturas-de-dados-1"
-      ],
-      "tranca": []
-    },
-    {
-      "id": "introducao-a-web-semantica",
-      "codigo": "TN736",
-      "nome": "Introdução à Web Semântica",
-      "emoji": "🔗",
-      "descricao": "Aqui você aprenderá sobre dados ligados e dados abertos, RDF, ontologias, OWL e consultas com SPARQL.",
-      "professor": "❌",
-      "contato": "❌",
-      "playlist": "",
-      "carga_horaria": 60,
-      "oferta": [
-        "❌"
-      ],
-      "pre_requisitos": [
-        "banco-de-dados"
-      ],
       "tranca": []
     },
     {
