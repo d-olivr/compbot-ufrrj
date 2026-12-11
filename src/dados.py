@@ -178,6 +178,9 @@ def _carregar_faq():
         for campo in ("id", "pergunta", "resposta"):
             if not p.get(campo):
                 raise ValueError(f"[faq.json] pergunta sem '{campo}': {p}")
+        # resposta pode ser string ou lista de linhas
+        if isinstance(p["resposta"], list):
+            p["resposta"] = "\n".join(p["resposta"])
     ids = [p["id"] for p in lista]
     repetidos = {i for i in ids if ids.count(i) > 1}
     if repetidos:
