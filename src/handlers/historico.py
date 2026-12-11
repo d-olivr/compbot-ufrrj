@@ -3,11 +3,14 @@ import os
 
 import pandas as pd
 from telebot import types
+import pdfplumber
 
 from instancia import bot
 from leitura_tabela import extrair_tabelas_sigaa
 from kmean import analisar_historico
 
+TAMANHO_MAX_BYTES = 1 * 1024 * 1024   # histórico do SIGAA tem mais ou menos 70 KB, 1 MB é folga de sobra
+MAX_PAGINAS = 6                     # histórico normal tem 4 paginas, 6 é folga 
 
 def _voltar():
     return types.InlineKeyboardMarkup().add(
@@ -39,6 +42,13 @@ def processar_upload_historico(message):
         bot.reply_to(message, "❌ Isso não parece um arquivo PDF. Operação cancelada.", reply_markup=_voltar())
         return
 
+    # LIMITE DE TAMANHO (antes de baixar qualquer coisa)
+    tamanho = message.document.file_size
+    if tamanho is None or tamanho > TAMANHO_MAX_BYTES:
+        bot.reply_to(message, "❌ Arquivo grande demais. O histórico do SIGAA costuma ter menos de 1 MB.",
+                     reply_markup=_voltar())
+        return
+
     bot.reply_to(message, "📥 Recebi o PDF! Processando as tabelas, isso pode levar alguns segundos...")
 
     caminho_local = f"historico_{chat_id}.pdf"
@@ -48,8 +58,20 @@ def processar_upload_historico(message):
         file_info = bot.get_file(message.document.file_id)
         downloaded_file = bot.download_file(file_info.file_path)
 
+        # o mime_type vem do cliente, então confere o conteúdo de verdade
+        if len(downloaded_file) > TAMANHO_MAX_BYTES or not downloaded_file.startswith(b"%PDF-"):
+            bot.send_message(chat_id, "❌ Esse arquivo não é um PDF válido.", reply_markup=_voltar())
+            return
+
         with open(caminho_local, 'wb') as f:
             f.write(downloaded_file)
+
+        # LIMITE DE PÁGINAS
+        with pdfplumber.open(caminho_local) as pdf:
+            if len(pdf.pages) > MAX_PAGINAS:
+                bot.send_message(chat_id, "❌ PDF com páginas demais para ser um histórico.",
+                                 reply_markup=_voltar())
+                return
 
         # Chama a função lá do leitura_tabela.py
         arquivo_csv, arquivo_xlsx = extrair_tabelas_sigaa(caminho_local)
@@ -65,7 +87,6 @@ def processar_upload_historico(message):
             with open(arquivo_xlsx, 'rb') as doc_xlsx:
                 bot.send_document(chat_id, doc_xlsx)
 
-            # o botão voltar vai no último item enviado
             with open(arquivo_csv, 'rb') as doc_csv:
                 bot.send_document(chat_id, doc_csv, reply_markup=_voltar())
         else:
@@ -78,7 +99,7 @@ def processar_upload_historico(message):
                          reply_markup=_voltar())
 
     finally:
-        # Faxina! roda em qualquer caminho (sucesso, tabela não encontrada ou erro)
+        # Faxina! roda em qualquer caminho, inclusive nos `return` de cima
         for caminho in (caminho_local, arquivo_csv, arquivo_xlsx):
             if caminho and os.path.exists(caminho):
                 os.remove(caminho)
