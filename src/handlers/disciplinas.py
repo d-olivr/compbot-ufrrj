@@ -33,6 +33,8 @@ def menu_periodos(matriz_id):
         for i in range(1, dados.total_periodos(matriz_id) + 1)
     ]
     markup.add(*botoes)
+    if dados.imagem_matriz(matriz_id):                                                              
+        markup.add(types.InlineKeyboardButton("🗺️ Matriz completa", callback_data=f"mi|{matriz_id}"))  
     if len(dados.listar_matrizes()) == 1:
         markup.add(types.InlineKeyboardButton("🎯 Optativas", callback_data="optativas"))
         markup.add(types.InlineKeyboardButton("🤝 Atividades Extensionistas", callback_data="extensao"))
@@ -148,6 +150,32 @@ def callback_selecao_matriz(call):
     bot.answer_callback_query(call.id)
     matriz_id = call.data.split("|")[1]
     _mostrar_periodos(call, matriz_id)
+
+@bot.callback_query_handler(func=lambda call: call.data.startswith("mi|"))     
+def callback_matriz_completa(call):
+    bot.answer_callback_query(call.id)
+    matriz_id = call.data.split("|")[1]
+    chat_id = call.message.chat.id
+
+    imagem = dados.imagem_matriz(matriz_id)
+    if imagem is None:
+        bot.send_message(chat_id, "Ainda não tenho a imagem dessa matriz 😕")
+        return
+
+    nome = dict(dados.listar_matrizes())[matriz_id]
+    with open(imagem, "rb") as f:
+        bot.send_photo(chat_id, f, caption=f"📋 {nome} completa")
+
+    # reenvia o menu embaixo da foto e apaga o antigo, pra os botões não ficarem lá em cima
+    bot.send_message(
+        chat_id,
+        "Navegue pelos períodos para acessar as matérias:",
+        reply_markup=menu_periodos(matriz_id),
+    )
+    try:
+        bot.delete_message(chat_id, call.message.message_id)
+    except Exception:
+        pass
 
 
 @bot.callback_query_handler(func=lambda call: call.data.startswith("pd|"))

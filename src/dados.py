@@ -58,6 +58,11 @@ def _validar(catalogo, matrizes):
         repetidos = {i for i in ids if ids.count(i) > 1}
         if repetidos:
             raise ValueError(f"[{mid}] ids repetidos: {repetidos}")
+
+        imagem = matriz.get("imagem")                                      # pega o nome da imagem, se houver
+        if imagem and not (PASTA_MATRIZES / imagem).exists():              
+            raise FileNotFoundError(f"[{mid}] imagem '{imagem}' não existe em {PASTA_MATRIZES}")  # se não existir, lança um erro
+
         for entrada in matriz["disciplinas"]:
             if entrada["id"] not in catalogo:
                 raise ValueError(f"[{mid}] '{entrada['id']}' não existe em disciplinas.json")
@@ -92,6 +97,17 @@ def total_periodos(matriz_id):
 def mensagem_periodo(matriz_id, periodo):
     """aviso extra do período (ex.: optativas sugeridas), ou None."""
     return MATRIZES[matriz_id].get("mensagens_periodo", {}).get(str(periodo))
+
+
+def mensagem_periodo(matriz_id, periodo):
+    """aviso extra do período (ex.: optativas sugeridas), ou None."""
+    return MATRIZES[matriz_id].get("mensagens_periodo", {}).get(str(periodo))
+
+
+def imagem_matriz(matriz_id):                                              
+    """caminho da imagem da matriz completa, ou None se a matriz não tiver imagem."""   
+    nome = MATRIZES[matriz_id].get("imagem")                               
+    return PASTA_MATRIZES / nome if nome else None                        
 
 
 def disciplinas_da_matriz(matriz_id):

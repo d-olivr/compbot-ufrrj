@@ -1,6 +1,7 @@
 {
   "id": "2023",
   "nome": "Matriz 2023",
+  "imagem": "2023.jpg",
   "total_periodos": 8,
   "mensagens_periodo": {
     "6": "Além das matérias apresentadas, é sugerido cursar 4 matérias de 60h.",
