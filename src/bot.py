@@ -2,7 +2,7 @@
 from instancia import bot
 
 # importa módulos
-from handlers import menu, disciplinas, historico, extensao
+from handlers import menu, disciplinas, historico, extensao, faq
 
 print("Bot rodando...")
 bot.infinity_polling()

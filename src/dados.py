@@ -167,3 +167,34 @@ def get_atividade_extensionista(codigo):
 
 def listar_projetos_extensionistas():
     return EXTENSOES.get("projetos", [])
+
+# ---------------- FAQ ----------------
+# data/faq.json: lista "perguntas", cada uma com id, pergunta e resposta.
+# a ordem do arquivo é a ordem dos botões no bot.
+
+def _carregar_faq():
+    lista = _ler_json(PASTA_DADOS / "faq.json")["perguntas"]
+    for p in lista:
+        for campo in ("id", "pergunta", "resposta"):
+            if not p.get(campo):
+                raise ValueError(f"[faq.json] pergunta sem '{campo}': {p}")
+    ids = [p["id"] for p in lista]
+    repetidos = {i for i in ids if ids.count(i) > 1}
+    if repetidos:
+        raise ValueError(f"[faq.json] ids repetidos: {repetidos}")
+    return lista
+
+
+FAQ = _carregar_faq()
+
+
+def listar_faq():
+    return FAQ
+
+
+def get_pergunta_faq(faq_id):
+    """None se o id não existir."""
+    for p in FAQ:
+        if p["id"] == faq_id:
+            return p
+    return None

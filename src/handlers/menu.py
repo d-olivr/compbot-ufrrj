@@ -25,11 +25,23 @@ def callback_ajuda(call):
     markup_ajuda.add(
         types.InlineKeyboardButton("📚 Ver sobre disciplinas", callback_data="dicas-disciplina"),
         types.InlineKeyboardButton("📅 Calendário Acadêmico", callback_data="calendario-academico"),
-        types.InlineKeyboardButton("🌐 Site do curso", url="https://cursos.ufrrj.br/grad/cc-ni/nosso-diferencial/"),
-        types.InlineKeyboardButton("🧩 Quiz Vocacional", url="https://larisantosdev.github.io/SNCT-Quiz-Vocacional/"),
-        types.InlineKeyboardButton("📄 Análise via Histórico", callback_data="analise-historico")
+        types.InlineKeyboardButton("🔗 Links úteis", callback_data="links-uteis"),
+        types.InlineKeyboardButton("📄 Análise via Histórico", callback_data="analise-historico"),
+        types.InlineKeyboardButton("❓ FAQ", callback_data="faq"),
     )
     bot.edit_message_text('Em que posso te ajudar?', call.message.chat.id, call.message.message_id, reply_markup=markup_ajuda)
+
+# LINKS ÚTEIS
+@bot.callback_query_handler(func=lambda call: call.data == "links-uteis")
+def callback_links_uteis(call):
+    bot.answer_callback_query(call.id)
+    markup_links = types.InlineKeyboardMarkup(row_width=1)
+    markup_links.add(
+        types.InlineKeyboardButton("🌐 Site do curso", url="https://cursos.ufrrj.br/grad/cc-ni/nosso-diferencial/"),
+        types.InlineKeyboardButton("🧩 Quiz Vocacional", url="https://larisantosdev.github.io/SNCT-Quiz-Vocacional/"),
+        types.InlineKeyboardButton("⬅️ Voltar", callback_data="ajuda")
+    )
+    bot.edit_message_text('Links úteis:', call.message.chat.id, call.message.message_id, reply_markup=markup_links)
 
 # CALENDÁRIO ACADEMICO
 @bot.callback_query_handler(func=lambda call: call.data == "calendario-academico")

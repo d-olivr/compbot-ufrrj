@@ -1,0 +1,56 @@
+{
+  "perguntas": [
+    {
+      "id": "quando-matricula",
+      "pergunta": "📝 Quando é a matrícula?",
+      "resposta": "As datas de cada período ficam no Calendário Acadêmico, no menu de ajuda. A matrícula acontece em fases: pré-matrícula, ajustes e re-matrícula."
+    },
+    {
+      "id": "como-matricular",
+      "pergunta": "💻 Como faço a matrícula?",
+      "resposta": [
+        "A matrícula é feita online, pelo SIGAA. Você só precisa fazer a matrícula a partir do segundo período do curso.",
+        "",
+        "Para fazer a matrícula, siga os passos:",
+        "1. Acesse o SIGAA e faça login com seu usuário e senha.",
+        "2. No menu superior, vá em Ensino > Matrícula online > Realizar matrícula."
+      ]
+    },
+    {
+    "id": "trancamento",
+    "pergunta": "🚫 Posso trancar uma disciplina?",
+     "resposta": [
+      "Sim, você pode trancar disciplinas. O trancamento de disciplina é feito no SIGAA, seguindo o passo a passo:",
+       "",
+       "1. Acesse o SIGAA e faça login com seu usuário e senha.",
+       "2. No menu superior, vá em Ensino > Matrícula online > Trancamento de Matrícula.",
+       "3. Para trancar uma disciplina, clique em 'Trancamento de Matrícula > Trancar'.",
+        "",
+        "O trancamento não é permitido fora das datas estipuladas no Calendário Acadêmico."
+    ]
+    },
+    {
+      "id": "pre-requisitos",
+      "pergunta": "🔗 O que são pré-requisitos?",
+      "resposta": "São disciplinas que você precisa ter cursado (e sido aprovado) antes de se matricular em outra. No menu de disciplinas o bot mostra quais matérias uma disciplina exige e o que ela tranca."
+    },
+    {
+      "id": "historico",
+      "pergunta": "📄 Como emito meu histórico escolar?",
+      "resposta": [
+        "1. Acesse o SIGAA e faça login com seu usuário e senha.",
+        "2. No menu superior, vá em Ensino > Emitir histórico"
+       ]
+    },
+    {
+      "id": "extensao",
+      "pergunta": "🤝 O que é a extensão e como cumprir as horas?",
+    "resposta": "Extensão é um conjunto de atividades que buscam aproximar a universidade da sociedade. Você pode cumprir as horas de extensão participando de projetos, cursos, eventos e outras atividades oferecidas pela UFRRJ. Para ver as extensões disponíveis, acesse o menu de extensão do bot."
+    },
+    {
+      "id": "coordenacao",
+      "pergunta": "📍 Como falo com a coordenação do curso?",
+      "resposta": "Você pode entrar em contato com a coordenação do curso pelo e-mail: bcc@ufrrj.br"
+    }
+  ]
+}
